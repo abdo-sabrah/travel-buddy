@@ -12,7 +12,7 @@ to it — you should leave them in `state["messages"]` untouched so the next
 LLM call still has them. But when you just want to SHOW the reply to a
 user, you need to pull out only the text parts.
 """
-from langchain_core.messages import AnyMessage, HumanMessage, ToolMessage
+from langchain_core.messages import AIMessage, AnyMessage, HumanMessage, ToolMessage
 
 # search_web starts its result with this when a search could not run.
 SEARCH_FAILED = "SEARCH FAILED:"
@@ -53,3 +53,21 @@ def reply_text(messages: list[AnyMessage]) -> str:
     if searches and all(s.startswith(SEARCH_FAILED) for s in searches):
         reply += f"\n\n{SEARCH_WARNING}"
     return reply
+
+
+def chat_title(first_message: str) -> str:
+    """A one-line title for a chat, taken from its first message."""
+    title = " ".join(first_message.split())
+    return title if len(title) <= 40 else title[:39] + "…"
+
+
+def transcript(messages: list[AnyMessage]) -> list[dict]:
+    """Turn saved graph messages back into what the user saw: their messages
+    and the final replies, without tool calls and tool results."""
+    shown = []
+    for i, msg in enumerate(messages):
+        if isinstance(msg, HumanMessage):
+            shown.append({"role": "user", "content": extract_text(msg.content)})
+        elif isinstance(msg, AIMessage) and not msg.tool_calls:
+            shown.append({"role": "assistant", "content": reply_text(messages[: i + 1])})
+    return shown

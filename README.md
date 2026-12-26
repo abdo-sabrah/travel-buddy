@@ -10,6 +10,7 @@ core LangGraph concept has a clear place in the code.
 - **Trip planning:** day-by-day itineraries with rough costs
 - **Web search:** Tavily search plus page reading, with a visible warning if search fails
 - **Memory:** chats and per-user preferences stored in PostgreSQL
+- **Past chats:** reopen any saved chat from the sidebar, including one still waiting for approval
 - **Human approval:** a preference is saved only after the user approves it
 - **Guardrail:** off-topic, booking and sensitive-data requests are declined, each with its own reply
 - **Redaction:** common forms of emails, passwords, card and passport numbers are removed before a message is sent or saved
@@ -42,11 +43,11 @@ flowchart TD
     ├── db.py            PostgreSQL connection, checkpointer and store
     ├── graph.py         The LangGraph graph and the agent's system prompt
     ├── guardrail.py     Message categories and their replies
-    ├── memory.py        Reading and saving user preferences
+    ├── memory.py        User preferences and the list of past chats
     ├── redact.py        Removes secrets from messages
     ├── state.py         Graph state and reducers
     ├── tools.py         Web search, page reading, preference proposal
-    └── util.py          Reply text and the failed-search warning
+    └── util.py          Reply text, chat transcript and the failed-search warning
 ```
 
 ## Setup
@@ -122,5 +123,5 @@ python cli.py
 
 - LangSmith traces include the chat text and saved preferences.
 - Redaction uses patterns and can miss unusual wording. Don't enter real passwords or card numbers.
-- There is no login: anyone who can open the app can type any user id. Add authentication before deploying it publicly.
+- There is no login: anyone who can open the app can type any user id and read that user's chats and preferences. Add authentication before deploying it publicly.
 - `LANGSMITH_ENDPOINT` in `.env.example` is for the AWS region. Change it to match your account.
