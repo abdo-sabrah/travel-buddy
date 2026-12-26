@@ -5,6 +5,8 @@ It plans trips day by day, searches the web for current information, and
 remembers what each user likes and dislikes. It is also a learning project: each
 core LangGraph concept has a clear place in the code.
 
+![Travel Buddy planning a two-day trip to Rome, with past chats in the sidebar](docs/screenshots/trip-plan.png)
+
 ## Features
 
 - **Trip planning:** day-by-day itineraries with rough costs
@@ -15,6 +17,16 @@ core LangGraph concept has a clear place in the code.
 - **Guardrail:** off-topic, booking and sensitive-data requests are declined, each with its own reply
 - **Redaction:** common forms of emails, passwords, card and passport numbers are removed before a message is sent or saved
 - **Tracing:** optional LangSmith traces of every step
+
+## Screenshots
+
+**Asks before remembering a preference**
+
+![Approval prompt with Approve and Reject buttons for saving "street food"](docs/screenshots/approval.png)
+
+**Declines other topics, and removes passwords before they are sent or saved**
+
+![Two declined requests, with the email and password replaced by placeholders](docs/screenshots/guardrail.png)
 
 ## How it works
 
@@ -38,6 +50,7 @@ flowchart TD
 ├── cli.py               Terminal interface
 ├── requirements.txt
 ├── .env.example         Template for your settings
+├── docs/screenshots/    Images used in this README
 └── travel_buddy/
     ├── config.py        Gemini models
     ├── db.py            PostgreSQL connection, checkpointer and store
